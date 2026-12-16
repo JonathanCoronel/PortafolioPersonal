@@ -1,0 +1,243 @@
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header page-shell">
+  <a class="wordmark" href="#inicio" aria-label="Jonathan Coronel, inicio">
+    <span>Jonathan Coronel</span>
+  </a>
+
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#tecnologias">Tecnologías</a>
+    <a class="nav-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="hero page-shell" id="inicio" aria-labelledby="hero-title">
+    <div class="hero-main">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span> Desarrollador Full Stack
+        <span class="eyebrow-divider">·</span> Loja, Ecuador
+      </p>
+      <h1 id="hero-title">Desarrollo soluciones web y móviles para resolver procesos reales.</h1>
+      <p class="hero-intro">
+        Soy Jonathan Coronel, desarrollador full stack en Loja, Ecuador. He trabajado en plataformas
+        académicas, automatización documental y aplicaciones móviles, desde el análisis hasta el
+        despliegue y mantenimiento.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#proyectos"
+          >Ver proyectos <span aria-hidden="true">↘</span></a
+        >
+        <a class="button button-secondary" href="cv-jonathan-coronel.pdf" download
+          >Descargar CV <span aria-hidden="true">↓</span></a
+        >
+      </div>
+    </div>
+
+    <aside class="hero-side" aria-label="Áreas de experiencia">
+      <p class="hero-side-label">Áreas de trabajo</p>
+      <div class="hero-track">
+        <div class="hero-track-item">
+          <span class="track-node" aria-hidden="true"></span>
+          <div>
+            <h2>Web</h2>
+            <p>Angular · TypeScript</p>
+          </div>
+        </div>
+        <div class="hero-track-item">
+          <span class="track-node" aria-hidden="true"></span>
+          <div>
+            <h2>Móvil</h2>
+            <p>Flutter · React Native</p>
+          </div>
+        </div>
+        <div class="hero-track-item">
+          <span class="track-node" aria-hidden="true"></span>
+          <div>
+            <h2>Automatización</h2>
+            <p>Node.js · Apps Script</p>
+          </div>
+        </div>
+        <div class="hero-track-item">
+          <span class="track-node" aria-hidden="true"></span>
+          <div>
+            <h2>Datos</h2>
+            <p>MongoDB · MySQL · Firebase</p>
+          </div>
+        </div>
+      </div>
+      <p class="hero-side-note">Del análisis y el desarrollo al mantenimiento.</p>
+    </aside>
+  </section>
+
+  <section
+    class="projects-section page-shell"
+    id="proyectos"
+    aria-labelledby="projects-title"
+    appScrollReveal
+  >
+    <div class="section-heading projects-heading">
+      <p class="section-label">Trabajo seleccionado</p>
+      <div>
+        <h2 id="projects-title">Proyectos y aportes</h2>
+        <p class="section-lede">
+          En estos trabajos universitarios describo mi contribución sin mostrar pantallas, datos ni
+          enlaces a sistemas en uso.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-grid">
+      @for (project of projects; track project.title; let first = $first) {
+        <article class="project-entry" [class.project-featured]="first">
+          <div class="project-meta">
+            <span>{{ project.context }}</span>
+            <span class="project-period">{{ project.period }}</span>
+          </div>
+          @if (project.recognition) {
+            <p class="project-recognition">
+              <span aria-hidden="true">✦</span> {{ project.recognition }}
+            </p>
+          }
+          <div class="project-content">
+            <h3>{{ project.title }}</h3>
+            <div class="project-body" [class.project-body-with-image]="project.imagePath">
+              <div>
+                <p class="project-summary">{{ project.summary }}</p>
+                <p class="contribution"><strong>Mi aporte</strong>{{ project.contribution }}</p>
+              </div>
+              @if (project.imagePath && project.imageAlt) {
+                <figure class="project-figure">
+                  <img
+                    [src]="project.imagePath"
+                    [alt]="project.imageAlt"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Pipeline DevOps · trabajo de integración curricular</figcaption>
+                </figure>
+              }
+            </div>
+            <ul class="tech-list" aria-label="Tecnologías utilizadas">
+              @for (technology of project.technologies; track technology) {
+                <li>{{ technology }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section
+    class="experience-section page-shell"
+    id="experiencia"
+    aria-labelledby="experience-title"
+    appScrollReveal
+  >
+    <div class="section-heading experience-heading">
+      <p class="section-label">Recorrido</p>
+      <div>
+        <h2 id="experience-title">Experiencia en equipos reales</h2>
+        <p class="section-lede">
+          Mi recorrido profesional en la Universidad Técnica Particular de Loja.
+        </p>
+      </div>
+    </div>
+
+    <div class="experience-list">
+      @for (item of experience; track item.role + item.organization) {
+        <article class="experience-entry">
+          <p class="experience-period">{{ item.period }}</p>
+          <div class="experience-detail">
+            <h3>{{ item.role }}</h3>
+            <p class="experience-org">{{ item.organization }}</p>
+            <p class="experience-summary">{{ item.summary }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="skills-section" id="tecnologias" aria-labelledby="skills-title" appScrollReveal>
+    <div class="skills-panel page-shell">
+      <div class="section-heading skills-heading">
+        <p class="section-label">Caja de herramientas</p>
+        <div>
+          <h2 id="skills-title">Tecnologías que uso</h2>
+          <p class="section-lede">
+            Marcas y herramientas organizadas por el trabajo que permiten realizar.
+          </p>
+        </div>
+      </div>
+
+      <dl class="skill-list">
+        @for (group of skillGroups; track group.label) {
+          <div class="skill-row">
+            <dt>{{ group.label }}</dt>
+            <dd>
+              <div class="skill-items">
+                @for (skill of group.skills; track skill.name) {
+                  <span class="skill-item">
+                    @if (skill.iconPath) {
+                      <svg
+                        class="skill-icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                        [style.color]="skill.iconColor"
+                      >
+                        <path [attr.d]="skill.iconPath"></path>
+                      </svg>
+                    } @else {
+                      <span class="skill-mark" aria-hidden="true"></span>
+                    }
+                    <span>{{ skill.name }}</span>
+                  </span>
+                }
+              </div>
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="closing-section" id="contacto" appScrollReveal>
+  <div class="closing-grid page-shell">
+    <section class="education-block" aria-labelledby="education-title">
+      <p class="section-label">Formación</p>
+      <h2 id="education-title">Ingeniería en Ciencias de la Computación</h2>
+      <p class="education-school">Universidad Técnica Particular de Loja · Loja, Ecuador</p>
+      <p class="education-year">Graduado en 2026</p>
+    </section>
+
+    <section class="contact-block" aria-labelledby="contact-title">
+      <p class="section-label">Contacto</p>
+      <h2 id="contact-title">¿Conversamos?</h2>
+      <p class="contact-intro">Abierto a conversar sobre desarrollo web, móvil y automatización.</p>
+      <div class="contact-details" aria-label="Datos de contacto">
+        <a href="mailto:jhonath.co@gmail.com"
+          >jhonath.co&#64;gmail.com <span aria-hidden="true">↗</span></a
+        >
+        <a href="tel:+593989976281">+593 989 976 281</a>
+        <a
+          href="https://www.linkedin.com/in/jonathan-coronel-98832927a/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </section>
+  </div>
+  <div class="footer-bottom page-shell">
+    <span>Jonathan Coronel</span>
+    <span>Loja, Ecuador</span>
+    <a href="#inicio">Volver al inicio ↑</a>
+  </div>
+</footer>
